@@ -1,1 +1,1 @@
-Illusory Software
+Copyright 2024 | Illusory Software
