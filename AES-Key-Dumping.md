@@ -44,7 +44,7 @@ To dump the AES key from an application using OpenSSL < 3.0 AES encryption: <br>
 ```
 int AES_set_encrypt_key(const unsigned char *userKey, const int bits, AES_KEY *key)
 ```
-2. Then you dump the key from the data pointer location ```const unsigned char* userKey,``` by reading the memory from that location with a length of ```const int bits / 8```
+2. Then you dump the key from the data pointer location ```const unsigned char* userKey``` by reading the memory from that location with a length of ```const int bits / 8```
 
 # GNU gcrypt / Libgcrypt
 
@@ -53,4 +53,20 @@ To dump the AES key from an application using GNU gcrypt / Libgcrypt AES encrypt
 ```
 static gcry_err_code_t do_setkey(RIJNDAEL_context *ctx, const byte *key, const unsigned keylen)
 ```
-2. Then you dump the key from the data pointer location ```const byte *key,``` by reading the memory from that location with a length of ```const unsigned keylen / 8```
+2. Then you dump the key from the data pointer location ```const byte *key``` by reading the memory from that location with a length of ```const unsigned keylen / 8```
+
+# matt-wu AES
+
+To dump the AES key from an application using matt-wu AES encryption: <br>
+1. First you need to hook ```aes_encrypt()```, which can be found in ```https://github.com/matt-wu/AES/blob/master/rijndael.c```
+```
+int aes_encrypt(AES_CYPHER_T mode, uint8_t *data, int len, uint8_t *key)
+```
+2. Then you dump the key from the data pointer location ```uint8_t *key``` by reading the memory from that location.
+
+3. Then you need to set the key mode using the ```int mode``` function argument with these modes:
+```
+int g_aes_key_bits[] = { 128, 192, 256, };
+```
+
+4. Finally we log it using the right key mode: ```log_aes_key(key, g_aes_key_bits[mode]);```
