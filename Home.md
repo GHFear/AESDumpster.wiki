@@ -1,5 +1,7 @@
 # Welcome!
 
+<img src="https://www.pandasecurity.com/en/mediacenter/src/uploads/2023/04/aes-encryption.jpg" alt="drawing" height="300" width="600"/>
+
 On this page I will share information about AES:
 * [AES Algorithms](https://github.com/GHFear/AESDumpster/wiki/AES-Algorithms)
 * [AES Key Dumping](https://github.com/GHFear/AESDumpster/wiki/AES-Key-Dumping)
