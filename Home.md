@@ -1,4 +1,4 @@
-# Welcome to the AESDumpster wiki!
+# Welcome!
 
 On this page I will share information about AES:
 * Encryption
