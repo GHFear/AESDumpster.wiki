@@ -1,3 +1,5 @@
+# UE 4.0 ‐ 4.27
+
 To dump the AES key from an Unreal Engine 4.0 -> 4.27 game, you can dump it from memory by hooking DecryptData() with MinHook.<br>
 1. First you need to hook DecryptData() ```which can be found in 4.27/Engine/Source/Runtime/Core/Private/Misc/AES.cpp```
 ```
