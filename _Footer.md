@@ -1,1 +1,1 @@
-Copyright 2024 | Illusory Software
+Illusory Software | AES Wiki
