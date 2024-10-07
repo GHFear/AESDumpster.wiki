@@ -46,9 +46,9 @@ int AES_set_encrypt_key(const unsigned char *userKey, const int bits, AES_KEY *k
 ```
 2. Then you dump the key from the data pointer location ```const unsigned char* userKey,``` by reading the memory from that location with a length of ```const int bits / 8```
 
-# GNU gcrypt
+# GNU gcrypt / Libgcrypt
 
-To dump the AES key from an application using GNU gcrypt AES encryption: <br>
+To dump the AES key from an application using GNU gcrypt / Libgcrypt AES encryption: <br>
 1. First you need to hook ```do_setkey()```, which can be found in ```https://github.com/Chronic-Dev/libgcrypt/blob/master/cipher/rijndael.c```
 ```
 static gcry_err_code_t do_setkey(RIJNDAEL_context *ctx, const byte *key, const unsigned keylen)
