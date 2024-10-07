@@ -7,6 +7,16 @@ void FAES::DecryptData(uint8* Contents, uint32 NumBytes, const uint8* KeyBytes, 
 ```
 2. Then you dump the key from the data pointer location ```const uint8* KeyBytes``` by reading the memory from that location with a length of ```uint32 NumKeyBytes```
 
+# UE 4.0 - 5.1 Method 2
+
+To dump the AES key from an Unreal Engine 4.0 -> 5.1 game: <br>
+1. First you need to hook ```rijndaelSetupEncrypt()```, which can be found in ```/Engine/Source/Runtime/Core/Private/Misc/AES.cpp```
+```
+static int32 rijndaelSetupEncrypt( uint32* rk, const uint8* key, int32 keybits )
+```
+2. Then you dump the key from the data pointer location ```const uint8* key``` by reading the memory from that location with a length of ```int32 keybits / 8```
+
+
 # UE 5.2 -> 5.5
 
 To dump the AES key from an Unreal Engine 5.2 -> 5.5 game: <br>
@@ -15,13 +25,13 @@ To dump the AES key from an Unreal Engine 5.2 -> 5.5 game: <br>
 ```static inline void AesDecryptExpand(FAesExpandedKey* DecryptKey, const uint8* Key)
 ```
 
-2. Then you dump the key from the data pointer location ```const uint8* Key``` by reading the memory from that location with a length of ```256```
+2. Then you dump the key from the data pointer location ```const uint8* Key``` by reading the memory from that location with a length of ```256 / 8```
 
 # CryptoPP
 
-To dump the AES key from an Unreal Engine 4.0 -> 5.1 game, you can dump it from memory by hooking DecryptData() with MinHook.<br>
-1. First you need to hook ```DecryptData()```, which can be found in ```/Engine/Source/Runtime/Core/Private/Misc/AES.cpp```
+To dump the AES key from an application using CryptoPP AES encryption: <br>
+1. First you need to hook ```UncheckedSetKey()```, which can be found in ```https://github.com/weidai11/cryptopp/blob/master/rijndael.cpp```
 ```
-
+   void Rijndael::Base::UncheckedSetKey(const byte *userKey, unsigned int keyLen, const NameValuePairs &)
 ```
-2. Then you dump the key from the data pointer location ```const uint8* KeyBytes``` by reading the memory from that location with a length of ```uint32 NumKeyBytes```
+2. Then you dump the key from the data pointer location ```const byte *userKey``` by reading the memory from that location with a length of ```unsigned int keyLen / 8```
