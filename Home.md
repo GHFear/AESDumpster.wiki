@@ -1,4 +1,4 @@
-<img src="https://www.pandasecurity.com/en/mediacenter/src/uploads/2023/04/aes-encryption.jpg" alt="drawing" height="200" width="600"/> <bn>
+<img src="https://digital.ai/wp-content/uploads/2022/10/How20CT20solutions20build20more20secure20apps20blog20banner.png"> <bn>
 
 # Welcome!
 
