@@ -22,7 +22,8 @@ static int32 rijndaelSetupEncrypt( uint32* rk, const uint8* key, int32 keybits )
 To dump the AES key from an Unreal Engine 5.2 -> 5.5 game: <br>
 1. First you need to hook ```AesDecryptExpand()```, which can be found in ```/Engine/Source/Runtime/Core/Private/Misc/AES.cpp```
 
-```static inline void AesDecryptExpand(FAesExpandedKey* DecryptKey, const uint8* Key)
+```
+static inline void AesDecryptExpand(FAesExpandedKey* DecryptKey, const uint8* Key)
 ```
 
 2. Then you dump the key from the data pointer location ```const uint8* Key``` by reading the memory from that location with a length of ```256 / 8```
@@ -32,6 +33,6 @@ To dump the AES key from an Unreal Engine 5.2 -> 5.5 game: <br>
 To dump the AES key from an application using CryptoPP AES encryption: <br>
 1. First you need to hook ```UncheckedSetKey()```, which can be found in ```https://github.com/weidai11/cryptopp/blob/master/rijndael.cpp```
 ```
-   void Rijndael::Base::UncheckedSetKey(const byte *userKey, unsigned int keyLen, const NameValuePairs &)
+void Rijndael::Base::UncheckedSetKey(const byte *userKey, unsigned int keyLen, const NameValuePairs &)
 ```
 2. Then you dump the key from the data pointer location ```const byte *userKey``` by reading the memory from that location with a length of ```unsigned int keyLen / 8```
