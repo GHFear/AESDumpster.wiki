@@ -36,3 +36,12 @@ To dump the AES key from an application using CryptoPP AES encryption: <br>
 void Rijndael::Base::UncheckedSetKey(const byte *userKey, unsigned int keyLen, const NameValuePairs &)
 ```
 2. Then you dump the key from the data pointer location ```const byte *userKey``` by reading the memory from that location with a length of ```unsigned int keyLen / 8```
+
+# OpenSSL < 3.0
+
+To dump the AES key from an application using OpenSSL < 3.0 AES encryption: <br>
+1. First you need to hook ```AES_set_encrypt_key()```, which can be found in ```https://github.com/openssl/openssl/blob/OpenSSL_1_1_1-stable/crypto/aes/aes_core.c```
+```
+int AES_set_encrypt_key(const unsigned char *userKey, const int bits, AES_KEY *key)
+```
+2. Then you dump the key from the data pointer location ```const unsigned char* userKey,``` by reading the memory from that location with a length of ```const int bits / 8```
