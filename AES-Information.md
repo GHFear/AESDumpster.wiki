@@ -19,4 +19,4 @@ void FAES::DecryptData(uint8* Contents, uint32 NumBytes, const uint8* KeyBytes, 
 	}
 }
 ```
-2. Then you dump the key from the data pointer location ```const uint8* KeyBytes``` by extracting ```uint32 NumKeyBytes``` from the key pointer location.
+2. Then you dump the key from the data pointer location ```const uint8* KeyBytes``` by reading the memory from that location with a length of ```uint32 NumKeyBytes```
