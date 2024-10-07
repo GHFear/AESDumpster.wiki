@@ -1,7 +1,7 @@
-# UE 4.0 ‐ 4.27
+# UE 4.0 ‐ 5.1
 
-To dump the AES key from an Unreal Engine 4.0 -> 4.27 game, you can dump it from memory by hooking DecryptData() with MinHook.<br>
-1. First you need to hook DecryptData() ```which can be found in 4.27/Engine/Source/Runtime/Core/Private/Misc/AES.cpp```
+To dump the AES key from an Unreal Engine 4.0 -> 5.1 game, you can dump it from memory by hooking DecryptData() with MinHook.<br>
+1. First you need to hook DecryptData(), which can be found in ```/Engine/Source/Runtime/Core/Private/Misc/AES.cpp```
 ```
 void FAES::DecryptData(uint8* Contents, uint32 NumBytes, const uint8* KeyBytes, uint32 NumKeyBytes)
 {
@@ -23,7 +23,41 @@ void FAES::DecryptData(uint8* Contents, uint32 NumBytes, const uint8* KeyBytes, 
 ```
 2. Then you dump the key from the data pointer location ```const uint8* KeyBytes``` by reading the memory from that location with a length of ```uint32 NumKeyBytes```
 
-# UE 5.0 -> 5.5
+# UE 5.2 -> 5.5
 
-On UE5 we need to dump the key a little differently.
-This page will be updated with that information soon.
+To dump the AES key from an Unreal Engine 5.2 -> 5.5 game: <br>
+1. First you need to hook AesDecryptExpand(), which can be found in ```/Engine/Source/Runtime/Core/Private/Misc/AES.cpp```
+
+```static inline void AesDecryptExpand(FAesExpandedKey* DecryptKey, const uint8* Key)
+{
+	FAesExpandedKey EncryptKey;
+	AesEncryptExpand(&EncryptKey, Key);
+
+	const uint32* EKey = EncryptKey.Key + (4 * AES256_ROUND_COUNT);
+	uint32* DKey = DecryptKey->Key;
+
+	DKey[0] = EKey[0];
+	DKey[1] = EKey[1];
+	DKey[2] = EKey[2];
+	DKey[3] = EKey[3];
+	DKey += 4;
+	EKey -= 4;
+
+	for (int Round = 1; Round < AES256_ROUND_COUNT; Round++)
+	{
+		DKey[0] = AesDecryptMix(EKey[0]);
+		DKey[1] = AesDecryptMix(EKey[1]);
+		DKey[2] = AesDecryptMix(EKey[2]);
+		DKey[3] = AesDecryptMix(EKey[3]);
+		DKey += 4;
+		EKey -= 4;
+	}
+
+	DKey[0] = EKey[0];
+	DKey[1] = EKey[1];
+	DKey[2] = EKey[2];
+	DKey[3] = EKey[3];
+}
+```
+
+2. Then you dump the key from the data pointer location ```const uint8* Key``` by reading the memory from that location with a length of ```256```
