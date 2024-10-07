@@ -5,4 +5,5 @@ On this page I will share information about AES:
 * Decryption
 * Key Dumping
 * Algorithms
+* Security
 * Protecting your keys
