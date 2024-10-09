@@ -5,5 +5,5 @@
 On this page I will share information about AES:
 * [AES Algorithms](https://github.com/GHFear/AESDumpster/wiki/AES-Algorithms)
 * [AES Key Dumping](https://github.com/GHFear/AESDumpster/wiki/AES-Key-Dumping)
-* [Is AES good?](https://github.com/GHFear/AESDumpster/wiki/Is-AES-Good%3F)
+* [AES must be terrible then?](https://github.com/GHFear/AESDumpster/wiki/Is-AES-Good%3F)
 * Protecting your keys for real!
