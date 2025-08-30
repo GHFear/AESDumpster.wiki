@@ -11,8 +11,8 @@ You would be better off keeping those things on the back-end.
 until you find where the data is finally decrypted. <br>
 Once you find where it's decrypted, you can either debug the program and study the registers to find the encryption key, <br>
 or you can hook the function that is responsible for setting up the decryption and dump the key from it.
-* You would be better off using other obfuscation strategies like running your sensitive code in a non-commercial virtual machine.
+* You would be better off using other obfuscation strategies like virtualization.
 
 # AES for back-end
-* Before storing stuff like tokens or any other sensitive user data, you can safely encrypt it with AES-256.
+* Before storing stuff like tokens or any other sensitive user data, you can safely encrypt it with AES.
 * As long as nobody has access to your back-end, the stored data is safe.
