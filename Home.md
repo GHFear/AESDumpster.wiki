@@ -2,6 +2,6 @@
 
 # AES Wiki
 
-* [AES Algorithms](https://github.com/GHFear/AESDumpster/wiki/AES-Algorithms)
+* [AES Implementations](https://github.com/GHFear/AESDumpster/wiki/AES-Implementations)
 * [AES Key Dumping](https://github.com/GHFear/AESDumpster/wiki/AES-Key-Dumping)
 * [AES must be terrible then?](https://github.com/GHFear/AESDumpster/wiki/My-thoughts-on-AES)
