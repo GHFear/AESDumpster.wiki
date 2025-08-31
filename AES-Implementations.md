@@ -1640,3 +1640,68 @@ namespace AESTHPS
 	}
 }
 ```
+
+# UE4 - FANTASY LIFE i: The Girl Who Steals Time - Custom FAES::SetEncryptionKey(unsigned char *key)
+
+```
+// SetEncryptionKey Reverse engineered from FANTASY LIFE i: The Girl Who Steals Time.
+// By GHFear @ IllusorySoftware
+
+#include <stdio.h>
+
+namespace FAES 
+{
+    // FAES::Global Variables
+    unsigned char key[32];
+    const unsigned int aesByteTable[8] = {359514223, 595206245, 2553212149, 772563250, 3642769646, 426343085, 65494551, 288428362};
+    
+    // Custom NFL1 function that returns byte from a table.
+    long long int GetByteFromTable(unsigned int byteIndex)
+    {
+        int wordIndex = byteIndex / 4;
+        if (byteIndex / 4 < 0 || wordIndex < 8) 
+        {
+            return (unsigned char)(aesByteTable[wordIndex] >> (24 - 8 * (byteIndex % 4)));
+        }
+        else { return 0; }  
+    }
+
+    // Custom FAES::SetEncryptionKey(unsigned char *key)
+    void SetEncryptionKey(unsigned char *key)
+    {
+        unsigned int xorMaskTable[8] = {
+            3388971492, 2550464923, 3263468389, 591269454,
+            647407750, 1608356192, 4210629092, 2366453750
+        };
+
+        const unsigned char *maskBytes = (unsigned char*)xorMaskTable;
+
+        for (int i = 0; i < 32; i++)
+        {
+            key[i] ^= maskBytes[i % (8 * 4)] ^ GetByteFromTable(i);
+        }
+    }
+};
+
+static inline void PrintAESKey(unsigned char* key) 
+{
+    // Create a full 256-bit AES key string from the bytes in FAES::key[];
+    char hexKey[65]; 
+    for (int i = 0; i < 32; i++)
+        sprintf(&hexKey[i * 2], "%02X", key[i]); 
+
+    // Print key to command line.
+    printf("FANTASY LIFE i: The Girl Who Steals Time - AES Key:\n0x%s\n", hexKey); 
+};
+
+int main() 
+{
+    // Call FAES::SetEncryptionKey(FAES::key)
+    FAES::SetEncryptionKey(FAES::key); 
+    
+    // Print AES Key.
+    PrintAESKey(FAES::key);
+    return 0;
+};
+
+```
