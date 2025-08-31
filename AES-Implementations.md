@@ -1641,10 +1641,10 @@ namespace AESTHPS
 }
 ```
 
-# UE4 - FANTASY LIFE i: The Girl Who Steals Time - Custom FAES::SetEncryptionKey(unsigned char *key)
+# UE4 - FANTASY LIFE i: The Girl Who Steals Time
 
 ```
-// SetEncryptionKey Reverse engineered from FANTASY LIFE i: The Girl Who Steals Time.
+// FAES::SetEncryptionKey Reverse engineered from FANTASY LIFE i: The Girl Who Steals Time.
 // By GHFear @ IllusorySoftware
 
 #include <stdio.h>
